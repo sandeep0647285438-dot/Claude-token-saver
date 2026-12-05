@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#172554">
+  <meta
+    name="description"
+    content="A private, offline toolbox for concise Claude prompts and conversation handoffs."
+  >
+  <title>Token Saver Toolbox</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <span class="badge">Offline · No API key · No tracking</span>
+    <h1>Token Saver Toolbox</h1>
+    <p>
+      Create concise starter prompts and structured handoffs for continuing
+      work in a new Claude chat.
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Starter prompt</h2>
+      <p>Create a reusable instruction for your next conversation.</p>
+
+      <label for="mode">Mode</label>
+      <select id="mode">
+        <option value="concise">Concise answers</option>
+        <option value="coding">Minimal code changes</option>
+        <option value="debugging">Structured debugging</option>
+        <option value="learning">Concise teaching</option>
+      </select>
+
+      <div class="actions">
+        <button id="makePrompt" class="primary" type="button">
+          Create starter prompt
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Conversation handoff</h2>
+      <p>
+        Fill in only what matters. Your entries are saved in this browser.
+      </p>
+
+      <div class="grid">
+        <div class="wide">
+          <label for="goal">Goal *</label>
+          <textarea
+            id="goal"
+            placeholder="What are you ultimately trying to accomplish?"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="completed">Completed work</label>
+          <textarea
+            id="completed"
+            placeholder="One completed item per line"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="currentState">Current state</label>
+          <textarea
+            id="currentState"
+            placeholder="What exists now? Does it work?"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="facts">Facts and constraints</label>
+          <textarea
+            id="facts"
+            placeholder="Versions, decisions, platform, preferences"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="errors">Errors or open problems</label>
+          <textarea
+            id="errors"
+            placeholder="Paste exact errors when relevant"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="files">Relevant files</label>
+          <textarea
+            id="files"
+            placeholder="filename — purpose"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="nextStep">Next action</label>
+          <textarea
+            id="nextStep"
+            placeholder="What should the next chat do first?"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="buildHandoff" class="primary" type="button">
+          Build handoff
+        </button>
+        <button id="clearFields" class="danger" type="button">
+          Clear saved data
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Output</h2>
+      <label class="sr-only" for="output">Generated output</label>
+      <textarea
+        id="output"
+        class="output"
+        placeholder="Your starter prompt or handoff will appear here."
+      ></textarea>
+
+      <div class="actions">
+        <button id="copyOutput" class="primary" type="button">
+          Copy
+        </button>
+        <button id="downloadMarkdown" type="button">
+          Download Markdown
+        </button>
+        <button id="downloadJson" type="button">
+          Download JSON
+        </button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="outputStats" class="stats"></p>
+    </section>
+
+    <section class="card">
+      <h2>4. Quick token estimator</h2>
+      <p>
+        This is a rough heuristic, not Claude’s tokenizer or a billing estimate.
+      </p>
+
+      <label for="estimatorInput">Text to estimate</label>
+      <textarea
+        id="estimatorInput"
+        placeholder="Paste text here. Nothing is uploaded."
+      ></textarea>
+      <p id="estimateStats" class="stats"></p>
+    </section>
+
+    <section class="card notice">
+      <h2>Honest limit</h2>
+      <p>
+        This tool does not provide unlimited tokens, free Claude usage, or
+        additional context capacity. It reduces repeated text and helps you
+        move useful context into a new conversation.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>All processing happens locally in your browser.</p>
+  </footer>
+</body>
+</html>
