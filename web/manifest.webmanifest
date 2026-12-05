@@ -1,0 +1,10 @@
+{
+  "name": "Claude Token Saver Toolbox",
+  "short_name": "Token Saver",
+  "description": "Create concise prompts and compact conversation handoffs locally.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#172554"
+}
